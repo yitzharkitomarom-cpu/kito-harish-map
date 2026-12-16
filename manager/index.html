@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>מפת צהרונים חריש – הנהלה ורכזות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1e3a8a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="חריש הנהלה"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%232563eb%27/%3E%3C/svg%3E"><link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head>
+<body class="manager">
+<div id="map"></div>
+<div id="loading">טוענים את המפה…</div>
+<div id="login" hidden><div class="box"><h2>כניסת הנהלה ורכזות</h2><div class="muted">נדרשת סיסמת הנהלה</div><input type="password" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="סיסמה"><div class="err"></div><button>כניסה</button></div></div>
+<div class="panel"><div class="search"><input id="q" placeholder="חיפוש: גן, בית ספר, רחוב או סמל מוסד" autocomplete="off"><div id="sugg" hidden></div></div>
+ <div id="filtersWrap"><div id="fhead"><span id="count"></span><button id="ftoggle" onclick="document.getElementById('filters').classList.toggle('collapsed')">סינון</button></div><div id="filters"></div></div></div>
+<div class="ctl"><button id="btnSat" title="לוויין / מפה">🛰</button><button id="btn3d" title="2D / 3D">2D</button><button id="btnL" title="סיבוב שמאלה">⟲</button><button id="btnR" title="סיבוב ימינה">⟳</button><button id="btnNorth" title="איפוס צפון">N</button><button id="btnHome" title="מבט על חריש">⌂</button><button id="tuneBtn" title="מצב כוונון מיקומים" hidden>📌</button></div>
+<div class="tunebar" id="tunebar" hidden><div id="tuneMsg"></div><div id="tuneStats" class="muted" style="color:#cbd5e1"></div>
+<label style="font-size:13px"><input type="checkbox" id="onlyUnv"> הצג רק לא מאומתים</label>
+<div id="tuneAct" hidden><button class="go" id="tuneOk">✔ המיקום נכון</button> <button class="go" id="tuneSave" hidden>💾 שמור מיקום</button> <button id="tuneCancel">דלג ›</button></div></div>
+<aside id="tunelist" hidden><h4>כוונון מיקומים</h4><div id="tuneProg"></div><div id="tuneItems"></div></aside>
+<aside id="drawer" hidden></aside><div id="tip" hidden></div>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><script src="vendor/maplibre-gl.js"></script><script src="app.js"></script></body></html>
