@@ -1,6 +1,6 @@
 /* Service worker: NETWORK-FIRST for everything that can change (data.enc, app code, html, photos) so daily
    syncs and pin fixes reach devices immediately; falls back to cache when offline. Vendor libs: cache-first. */
-const CACHE = 'harish-1797939800';
+const CACHE = 'harish-1798010779';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
